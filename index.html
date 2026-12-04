@@ -62,13 +62,9 @@
   }
   .price-item:last-child { border-bottom: none; }
   .price-item .name { color: #4a4a4a; }
-  .price-item .price {
-    color: #e91e63;
-    font-weight: bold;
-    white-space: nowrap;
-    margin-left: 15px;
-  }
+  .price-item .price { color: #e91e63; font-weight: bold; white-space: nowrap; margin-left: 15px; }
 
+  /* О мастере */
   .about {
     background: white;
     border-radius: 20px;
@@ -78,7 +74,102 @@
   }
   .about p { font-size: 1.1em; text-align: center; }
 
-  /* Блок записи */
+  /* Вкладки отзывов */
+  .reviews-section {
+    background: white;
+    border-radius: 20px;
+    padding: 30px;
+    margin-top: 40px;
+    box-shadow: 0 8px 20px rgba(233, 30, 99, 0.15);
+  }
+  .tabs {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 30px;
+  }
+  .tab-btn {
+    padding: 12px 25px;
+    border: none;
+    background: #fce4ec;
+    color: #ad1457;
+    font-size: 1.1em;
+    font-weight: bold;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  .tab-btn.active {
+    background: #e91e63;
+    color: white;
+    box-shadow: 0 4px 15px rgba(233, 30, 99, 0.4);
+  }
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+
+  /* Форма */
+  .stars {
+    font-size: 2.5em;
+    color: #ddd;
+    cursor: pointer;
+    text-align: center;
+    margin-bottom: 20px;
+    user-select: none;
+  }
+  .stars span { transition: color 0.2s; }
+  .stars span.active, .stars span:hover { color: #ffc107; }
+  .review-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+  .review-form input, .review-form textarea {
+    width: 100%;
+    padding: 15px;
+    border: 2px solid #f8bbd0;
+    border-radius: 15px;
+    font-family: inherit;
+    font-size: 1em;
+    outline: none;
+    transition: border-color 0.3s;
+  }
+  .review-form input:focus, .review-form textarea:focus { border-color: #e91e63; }
+  .review-form textarea { resize: vertical; min-height: 100px; }
+  .submit-btn {
+    background: linear-gradient(135deg, #e91e63, #ad1457);
+    color: white;
+    border: none;
+    padding: 16px;
+    border-radius: 50px;
+    font-size: 1.1em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.3s;
+  }
+  .submit-btn:hover { transform: scale(1.02); }
+
+  /* Список отзывов */
+  .review-item {
+    background: #fdf0f5;
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 15px;
+    border-left: 5px solid #e91e63;
+  }
+  .review-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .review-name { font-weight: bold; color: #ad1457; font-size: 1.1em; }
+  .review-stars { color: #ffc107; font-size: 1.2em; }
+  .review-text { color: #555; }
+  .no-reviews { text-align: center; color: #999; padding: 20px; font-style: italic; }
+
+  /* Запись */
   .contact {
     background: linear-gradient(135deg, #e91e63, #ad1457);
     color: white;
@@ -89,56 +180,27 @@
   }
   .contact h2 { margin-bottom: 15px; font-size: 2em; }
   .contact p { margin-bottom: 10px; font-size: 1.1em; }
-  .btn-group {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 15px;
-    justify-content: center;
-    margin-top: 20px;
-  }
+  .btn-group { display: flex; flex-wrap: wrap; gap: 15px; justify-content: center; margin-top: 20px; }
   .action-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    padding: 16px 38px;
-    border-radius: 50px;
-    text-decoration: none;
-    font-weight: bold;
-    font-size: 1.15em;
-    transition: transform 0.3s, box-shadow 0.3s;
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 16px 38px; border-radius: 50px; text-decoration: none;
+    font-weight: bold; font-size: 1.15em; transition: transform 0.3s, box-shadow 0.3s;
     box-shadow: 0 6px 18px rgba(0,0,0,0.2);
   }
-  .tg-btn {
-    background: white;
-    color: #e91e63;
-  }
-  .phone-btn {
-    background: rgba(255,255,255,0.18);
-    color: white;
-    border: 2px solid white;
-  }
-  .action-btn:hover {
-    transform: scale(1.06);
-    box-shadow: 0 8px 25px rgba(0,0,0,0.3);
-  }
-  .btn-icon {
-    width: 24px;
-    height: 24px;
-  }
+  .tg-btn { background: white; color: #e91e63; }
+  .phone-btn { background: rgba(255,255,255,0.18); color: white; border: 2px solid white; }
+  .action-btn:hover { transform: scale(1.06); box-shadow: 0 8px 25px rgba(0,0,0,0.3); }
+  .btn-icon { width: 24px; height: 24px; }
 
-  footer {
-    text-align: center;
-    padding: 30px;
-    color: #ad1457;
-    font-size: 0.9em;
-  }
+  footer { text-align: center; padding: 30px; color: #ad1457; font-size: 0.9em; }
 
   @media (max-width: 600px) {
     header h1 { font-size: 1.8em; }
     .section-title { font-size: 1.6em; }
-    .price-list { padding: 20px; }
+    .price-list, .reviews-section { padding: 20px; }
     .price-item { font-size: 1em; }
     .action-btn { padding: 14px 28px; font-size: 1.05em; }
+    .tab-btn { padding: 10px 15px; font-size: 1em; }
   }
 </style>
 </head>
@@ -171,41 +233,17 @@
     </div>
   </div>
 
-  <!-- ПРАЙС-ЛИСТ -->
+  <!-- Прайс-лист -->
   <h2 class="section-title" style="margin-top:50px;">Прайс-лист 💰</h2>
   <div class="price-list">
-    <div class="price-item">
-      <span class="name">Маникюр классический</span>
-      <span class="price">— сум</span>
-    </div>
-    <div class="price-item">
-      <span class="name">Маникюр аппаратный</span>
-      <span class="price">— сум</span>
-    </div>
-    <div class="price-item">
-      <span class="name">Маникюр + гель-лак</span>
-      <span class="price">— сум</span>
-    </div>
-    <div class="price-item">
-      <span class="name">Педикюр классический</span>
-      <span class="price">— сум</span>
-    </div>
-    <div class="price-item">
-      <span class="name">Педикюр аппаратный</span>
-      <span class="price">— сум</span>
-    </div>
-    <div class="price-item">
-      <span class="name">Педикюр + покрытие</span>
-      <span class="price">— сум</span>
-    </div>
-    <div class="price-item">
-      <span class="name">Подологическая обработка</span>
-      <span class="price">— сум</span>
-    </div>
-    <div class="price-item">
-      <span class="name">Удаление мозолей / натоптышей</span>
-      <span class="price">— сум</span>
-    </div>
+    <div class="price-item"><span class="name">Маникюр классический</span><span class="price">— сум</span></div>
+    <div class="price-item"><span class="name">Маникюр аппаратный</span><span class="price">— сум</span></div>
+    <div class="price-item"><span class="name">Маникюр + гель-лак</span><span class="price">— сум</span></div>
+    <div class="price-item"><span class="name">Педикюр классический</span><span class="price">— сум</span></div>
+    <div class="price-item"><span class="name">Педикюр аппаратный</span><span class="price">— сум</span></div>
+    <div class="price-item"><span class="name">Педикюр + покрытие</span><span class="price">— сум</span></div>
+    <div class="price-item"><span class="name">Подологическая обработка</span><span class="price">— сум</span></div>
+    <div class="price-item"><span class="name">Удаление мозолей / натоптышей</span><span class="price">— сум</span></div>
   </div>
 
   <!-- О мастере -->
@@ -217,21 +255,54 @@
     Индивидуальный подход, качество и забота о каждом клиенте.</p>
   </div>
 
-  <!-- ЗАПИСЬ -->
+  <!-- ОТЗЫВЫ (ВКЛАДКИ) -->
+  <h2 class="section-title" style="margin-top:50px;">Отзывы ⭐</h2>
+  <div class="reviews-section">
+    
+    <!-- Кнопки вкладок -->
+    <div class="tabs">
+      <button class="tab-btn active" onclick="openTab('write-tab', this)">Оставить отзыв</button>
+      <button class="tab-btn" onclick="openTab('view-tab', this)">Все отзывы</button>
+    </div>
+
+    <!-- Вкладка: Написать отзыв -->
+    <div id="write-tab" class="tab-content active">
+      <p style="margin-bottom:15px; color:#777; text-align:center;">Оцените работу от 1 до 5 звезд:</p>
+      <div class="stars" id="starRating">
+        <span data-value="1">★</span>
+        <span data-value="2">★</span>
+        <span data-value="3">★</span>
+        <span data-value="4">★</span>
+        <span data-value="5">★</span>
+      </div>
+      
+      <form class="review-form" id="reviewForm" onsubmit="sendReview(event)">
+        <input type="text" id="clientName" placeholder="Ваше имя" required>
+        <textarea id="clientText" placeholder="Ваш отзыв..." required></textarea>
+        <button type="submit" class="submit-btn">Отправить отзыв в Telegram</button>
+      </form>
+    </div>
+
+    <!-- Вкладка: Посмотреть отзывы -->
+    <div id="view-tab" class="tab-content">
+      <div id="reviewsList">
+        <!-- Сюда будут добавляться отзывы через JS -->
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Запись -->
   <div class="contact">
     <h2>Записаться на приём</h2>
     <p>Напишите в Telegram или позвоните — подберём удобное время 💌</p>
     <div class="btn-group">
       <a class="action-btn tg-btn" href="https://t.me/innapodolog" target="_blank">
-        <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/>
-        </svg>
+        <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
         Написать в Telegram
       </a>
       <a class="action-btn phone-btn" href="tel:+998903586326">
-        <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
-        </svg>
+        <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
         Позвонить
       </a>
     </div>
@@ -243,5 +314,116 @@
   © 2024 Инна — маникюр, педикюр, подология. С любовью 💗
 </footer>
 
+<!-- СКРИПТ -->
+<script>
+  // === НАСТРОЙКИ БОТА (ЗАМЕНИ НА СВОИ) ===
+  const BOT_TOKEN = "ТВОЙ_ТОКЕН_БОТА"; 
+  const CHAT_ID = "ТВОЙ_ID"; 
+
+  // Переключение вкладок
+  function openTab(tabId, btn) {
+    document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    
+    document.getElementById(tabId).classList.add('active');
+    btn.classList.add('active');
+
+    if (tabId === 'view-tab') {
+      renderReviews();
+    }
+  }
+
+  // Логика звезд
+  let currentRating = 0;
+  const stars = document.querySelectorAll('#starRating span');
+  
+  stars.forEach(star => {
+    star.addEventListener('click', () => {
+      currentRating = parseInt(star.getAttribute('data-value'));
+      stars.forEach(s => {
+        if (parseInt(s.getAttribute('data-value')) <= currentRating) {
+          s.classList.add('active');
+        } else {
+          s.classList.remove('active');
+        }
+      });
+    });
+  });
+
+  // Отправка отзыва
+  function sendReview(event) {
+    event.preventDefault();
+
+    const name = document.getElementById('clientName').value;
+    const text = document.getElementById('clientText').value;
+
+    if (currentRating === 0) { alert("Пожалуйста, выберите оценку (звезды)!"); return; }
+    if (!name || !text) { alert("Пожалуйста, заполните имя и отзыв!"); return; }
+
+    const message = `🌟 *Новый отзыв!* 🌟\n\n👤 *Имя:* ${name}\n⭐ *Оценка:* ${currentRating} из 5\n💬 *Отзыв:* ${text}`;
+    const url = `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`;
+    
+    fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ chat_id: CHAT_ID, text: message, parse_mode: 'Markdown' })
+    })
+    .then(response => response.json())
+    .then(data => {
+      if (data.ok) {
+        alert("Спасибо! Ваш отзыв успешно отправлен. 💖");
+        
+        // Сохраняем отзыв в LocalStorage браузера
+        saveReviewToLocal(name, text, currentRating);
+        
+        // Очищаем форму
+        document.getElementById('reviewForm').reset();
+        currentRating = 0;
+        stars.forEach(s => s.classList.remove('active'));
+        
+        // Переключаем на вкладку с отзывами
+        document.querySelectorAll('.tab-btn')[1].click();
+      } else {
+        alert("Ошибка при отправке в ТГ. Проверьте токен.");
+      }
+    })
+    .catch(error => {
+      alert("Ошибка сети.");
+      console.error(error);
+    });
+  }
+
+  // Сохранение и отображение отзывов
+  function saveReviewToLocal(name, text, rating) {
+    let reviews = JSON.parse(localStorage.getItem('inna_reviews')) || [];
+    reviews.unshift({ name, text, rating, date: new Date().toLocaleDateString() }); // Новые сверху
+    localStorage.setItem('inna_reviews', JSON.stringify(reviews));
+  }
+
+  function renderReviews() {
+    const list = document.getElementById('reviewsList');
+    let reviews = JSON.parse(localStorage.getItem('inna_reviews')) || [];
+    
+    if (reviews.length === 0) {
+      list.innerHTML = '<p class="no-reviews">Пока нет отзывов. Станьте первым! ✨</p>';
+      return;
+    }
+
+    list.innerHTML = reviews.map(r => `
+      <div class="review-item">
+        <div class="review-header">
+          <span class="review-name">${r.name}</span>
+          <span class="review-stars">${'★'.repeat(r.rating)}${'☆'.repeat(5 - r.rating)}</span>
+        </div>
+        <p class="review-text">${r.text}</p>
+        <div style="font-size: 0.8em; color: #aaa; margin-top: 10px;">${r.date}</div>
+      </div>
+    `).join('');
+  }
+
+  // Показать отзывы при загрузке страницы (если есть)
+  renderReviews();
+</script>
+
 </body>
-</html>
+ </html>
