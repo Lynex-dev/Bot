@@ -1,314 +1,153 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Подолог Инна — Запись на приём</title>
-<style>
-  * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
-  body {
-    background: linear-gradient(160deg, #0b1a2b 0%, #123047 50%, #1a4a5e 100%);
-    color: #e8f4f8; min-height: 100vh; overflow-x: hidden;
-  }
-  .snow {
-    position: fixed; top: -10px; background: white; border-radius: 50%;
-    pointer-events: none; z-index: 1; animation: fall linear infinite; opacity: 0.8;
-  }
-  @keyframes fall { to { transform: translateY(105vh) rotate(360deg); } }
-  header { text-align: center; padding: 50px 20px 30px; position: relative; z-index: 2; }
-  header h1 {
-    font-size: 2.6em;
-    background: linear-gradient(90deg, #7dd3fc, #e0f2fe, #bae6fd);
-    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    margin-bottom: 10px;
-  }
-  header p { color: #a5d8e6; font-size: 1.1em; }
-  .tree { font-size: 3em; display: inline-block; animation: sway 3s ease-in-out infinite; }
-  @keyframes sway { 0%,100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
-  .address {
-    text-align: center; color: #a5d8e6; margin-top: 15px; font-size: 1em;
-    position: relative; z-index: 2;
-  }
-  .address span { color: #7dd3fc; }
-  .contact-buttons {
-    display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;
-    max-width: 500px; margin: 20px auto; position: relative; z-index: 2; padding: 0 20px;
-  }
-  .contact-buttons a {
-    flex: 1; min-width: 180px; display: flex; align-items: center; justify-content: center;
-    gap: 10px; padding: 14px 20px; border-radius: 14px;
-    text-decoration: none; font-weight: bold; font-size: 1em; transition: 0.3s; color: white;
-  }
-  .btn-call { background: linear-gradient(90deg, #22c55e, #16a34a); box-shadow: 0 4px 20px rgba(34,197,94,0.4); }
-  .btn-call:hover { transform: translateY(-2px); box-shadow: 0 6px 25px rgba(34,197,94,0.6); }
-  .btn-tg { background: linear-gradient(90deg, #38bdf8, #0284c7); box-shadow: 0 4px 20px rgba(56,189,248,0.4); }
-  .btn-tg:hover { transform: translateY(-2px); box-shadow: 0 6px 25px rgba(56,189,248,0.6); }
-  .status-card {
-    max-width: 500px; margin: 20px auto; background: rgba(255,255,255,0.08);
-    backdrop-filter: blur(10px); border: 1px solid rgba(125,211,252,0.3);
-    border-radius: 20px; padding: 25px 30px; text-align: center;
-    position: relative; z-index: 2; box-shadow: 0 8px 32px rgba(0,0,0,0.3);
-  }
-  .status-dot {
-    display: inline-block; width: 14px; height: 14px; border-radius: 50%;
-    margin-right: 8px; vertical-align: middle;
-  }
-  .open .status-dot { background: #4ade80; box-shadow: 0 0 12px #4ade80; animation: pulse 2s infinite; }
-  .closed .status-dot { background: #f87171; box-shadow: 0 0 12px #f87171; }
-  .break .status-dot { background: #fbbf24; box-shadow: 0 0 12px #fbbf24; animation: pulse 2s infinite; }
-  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
-  .status-text { font-size: 1.4em; font-weight: bold; }
-  .schedule { margin-top: 15px; font-size: 0.9em; color: #a5d8e6; line-height: 1.8; text-align: left; }
-  .schedule b { color: #e0f2fe; }
-  .note { margin-top: 10px; font-size: 0.85em; color: #fbbf24; }
-  .booking {
-    max-width: 500px; margin: 30px auto 60px; background: rgba(255,255,255,0.08);
-    backdrop-filter: blur(10px); border: 1px solid rgba(125,211,252,0.3);
-    border-radius: 20px; padding: 30px; position: relative; z-index: 2;
-    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
-  }
-  .booking h2 { text-align: center; margin-bottom: 20px; color: #bae6fd; font-size: 1.5em; }
-  .booking input, .booking select, .booking textarea {
-    width: 100%; padding: 12px 15px; margin-bottom: 15px; border-radius: 12px;
-    border: 1px solid rgba(125,211,252,0.4); background: rgba(255,255,255,0.1);
-    color: #e8f4f8; font-size: 1em; outline: none; transition: 0.3s;
-  }
-  .booking input::placeholder, .booking textarea::placeholder { color: #7fa8b8; }
-  .booking input:focus, .booking select:focus, .booking textarea:focus {
-    border-color: #7dd3fc; background: rgba(255,255,255,0.15);
-  }
-  .booking select option { background: #123047; color: #e8f4f8; }
-  .booking textarea { resize: vertical; min-height: 80px; }
-  .booking button {
-    width: 100%; padding: 15px; border: none; border-radius: 12px;
-    background: linear-gradient(90deg, #38bdf8, #0ea5e9); color: white;
-    font-size: 1.1em; font-weight: bold; cursor: pointer; transition: 0.3s;
-    box-shadow: 0 4px 20px rgba(56,189,248,0.4);
-  }
-  .booking button:hover { transform: translateY(-2px); box-shadow: 0 6px 25px rgba(56,189,248,0.6); }
-  .booking button:disabled { opacity: 0.6; transform: none; cursor: not-allowed; }
-  .success { display: none; text-align: center; padding: 20px; color: #4ade80; font-size: 1.1em; font-weight: bold; }
-  .success a { color: #7dd3fc; }
-  footer {
-    text-align: center; padding: 20px; color: #7fa8b8; font-size: 0.9em;
-    position: relative; z-index: 2;
-  }
-  footer a { color: #7dd3fc; text-decoration: none; }
-</style>
-</head>
-<body>
+/* ===== СНЕГ ===== */
+for (let i = 0; i < 50; i++) {
+  const s = document.createElement('div');
+  s.className = 'snow';
+  const size = Math.random() * 6 + 2;
+  s.style.width = size + 'px'; s.style.height = size + 'px';
+  s.style.left = Math.random() * 100 + 'vw';
+  s.style.animationDuration = (Math.random() * 5 + 5) + 's';
+  s.style.animationDelay = Math.random() * 5 + 's';
+  document.body.appendChild(s);
+}
 
-<header>
-  <div class="tree">🎄</div>
-  <h1>Кабинет подолога Инны</h1>
-  <p>Здоровье ваших стоп — наша забота ❄️</p>
-  <div class="address">📍 <span>Юнусабад, 15 квартал</span> · рядом с садиком Osiyo Kids</div>
-</header>
+/* ===== НАСТРОЙКИ TELEGRAM БОТА ===== */
+const BOT_TOKEN = '9258777527:AAGb7YCzIOTrPTWM7PmTLZye9fVxDIgCfoY'; 
+const CHAT_ID = '5418430659'; // Ваш ID, который мы нашли
 
-<div class="contact-buttons">
-  <a href="tel:+998903586326" class="btn-call"><span>📞</span> Позвонить</a>
-  <a href="https://t.me/Innapodolog" target="_blank" class="btn-tg"><span>✈️</span> Telegram</a>
-</div>
-
-<div class="status-card" id="statusCard">
-  <div class="status-text" id="statusText"><span class="status-dot"></span>Проверяем...</div>
-  <div class="schedule" id="scheduleInfo"></div>
-</div>
-
-<div class="booking">
-  <h2>✨ Записаться на приём</h2>
-  <div id="formArea">
-    <input type="text" id="name" placeholder="Ваше имя" required>
-    <input type="tel" id="phone" placeholder="Телефон" required>
-    <select id="service">
-      <option value="">— Выберите услугу —</option>
-      <option>Обработка стоп</option>
-      <option>Удаление мозолей</option>
-      <option>Лечение вросшего ногтя</option>
-      <option>Грибок ногтей</option>
-      <option>Консультация</option>
-    </select>
-    <input type="date" id="date" required>
-    <textarea id="comment" placeholder="Комментарий (необязательно)"></textarea>
-    <button onclick="submitForm()" id="submitBtn">Записаться 🎁</button>
-  </div>
-  <div class="success" id="success">
-    🎉 Спасибо! Заявка отправлена.<br>
-    <span style="color:#a5d8e6;font-size:0.9em;font-weight:normal;">
-      Инна свяжется с вами для подтверждения.<br>
-      Если долго нет ответа — позвоните <a href="tel:+998903586326">+998 90 358 63 26</a>
-      или напишите <a href="https://t.me/Innapodolog" target="_blank">@Innapodolog</a>
-    </span>
-  </div>
-</div>
-
-<footer>
-  Кабинет подолога Инны · Юнусабад, 15 кв · <a href="tel:+998903586326">+998 90 358 63 26</a> · <a href="https://t.me/Innapodolog" target="_blank">@Innapodolog</a><br>
-  С Новым годом! 🎅
-</footer>
-
-<script>
-  /* ===== СНЕГ ===== */
-  for (let i = 0; i < 50; i++) {
-    const s = document.createElement('div');
-    s.className = 'snow';
-    const size = Math.random() * 6 + 2;
-    s.style.width = size + 'px'; s.style.height = size + 'px';
-    s.style.left = Math.random() * 100 + 'vw';
-    s.style.animationDuration = (Math.random() * 5 + 5) + 's';
-    s.style.animationDelay = Math.random() * 5 + 's';
-    document.body.appendChild(s);
+/* ===== ГРАФИК РАБОТЫ ===== */
+const schedule = {
+  workDays: {
+    1: { open: "09:00", close: "18:00", break: ["13:00", "14:00"] },
+    2: { open: "09:00", close: "18:00", break: ["13:00", "14:00"] },
+    3: { open: "09:00", close: "18:00", break: ["13:00", "14:00"] },
+    4: { open: "09:00", close: "18:00", break: ["13:00", "14:00"] },
+    5: { open: "09:00", close: "16:00", break: ["13:00", "14:00"] },
+    6: { open: "10:00", close: "14:00", break: null },
+    0: null
   }
+};
 
-  /* ===== НАСТРОЙКИ TELEGRAM БОТА ===== */
-  // ВСТАВЬ СЮДА СВОИ ДАННЫЕ ПОСЛЕ НАСТРОЙКИ БОТА:
-  const BOT_TOKEN = 9258777527:AAGb7YCzIOTrPTWM7PmTLZye9fVxDIgCfoY;
-  const CHAT_ID = 5418430659;
+function toMin(t) { const [h,m] = t.split(':').map(Number); return h*60+m; }
+function nowMin() { const d = new Date(); return d.getHours()*60 + d.getMinutes(); }
 
-  /* ===== ГРАФИК РАБОТЫ =====
-     Работает ТОЛЬКО по чётным числам месяца.
-     1-е число — не работает (подчёркиваем).
-     Дни недели: 0=Вс, 1=Пн ... 6=Сб */
-  const schedule = {
-    workDays: {
-      1: { open: "09:00", close: "18:00", break: ["13:00", "14:00"] },
-      2: { open: "09:00", close: "18:00", break: ["13:00", "14:00"] },
-      3: { open: "09:00", close: "18:00", break: ["13:00", "14:00"] },
-      4: { open: "09:00", close: "18:00", break: ["13:00", "14:00"] },
-      5: { open: "09:00", close: "16:00", break: ["13:00", "14:00"] },
-      6: { open: "10:00", close: "14:00", break: null },
-      0: null
+function updateStatus() {
+  const now = new Date();
+  const day = now.getDay();
+  const dateNum = now.getDate();
+  const isEvenDay = dateNum % 2 === 0;
+  const today = schedule.workDays[day];
+  const statusText = document.getElementById('statusText');
+  const statusCard = document.getElementById('statusCard');
+  const scheduleInfo = document.getElementById('scheduleInfo');
+
+  const dayNames = ['Вс','Пн','Вт','Ср','Чт','Пт','Сб'];
+  let schedHtml = '<b>График (только чётные числа):</b><br>';
+  for (let d = 1; d <= 6; d++) {
+    const w = schedule.workDays[d];
+    if (w) {
+      schedHtml += `${dayNames[d]}: ${w.open}–${w.close}`;
+      if (w.break) schedHtml += ` (перерыв ${w.break[0]}–${w.break[1]})`;
+      schedHtml += '<br>';
     }
-  };
+  }
+  schedHtml += 'Вс: выходной<br>';
+  schedHtml += '<div class="note">⚠️ 1-е число — выходной · работаем по чётным числам</div>';
+  scheduleInfo.innerHTML = schedHtml;
 
-  function toMin(t) { const [h,m] = t.split(':').map(Number); return h*60+m; }
-  function nowMin() { const d = new Date(); return d.getHours()*60 + d.getMinutes(); }
+  statusCard.className = 'status-card';
 
-  function updateStatus() {
-    const now = new Date();
-    const day = now.getDay();
-    const dateNum = now.getDate();
-    const isEvenDay = dateNum % 2 === 0;
-    const today = schedule.workDays[day];
-    const statusText = document.getElementById('statusText');
-    const statusCard = document.getElementById('statusCard');
-    const scheduleInfo = document.getElementById('scheduleInfo');
+  if (dateNum === 1) {
+    statusText.innerHTML = '<span class="status-dot"></span>1-е число — выходной';
+    statusCard.classList.add('closed');
+    return;
+  }
+  if (!isEvenDay) {
+    statusText.innerHTML = '<span class="status-dot"></span>Сегодня нечётное число — выходной';
+    statusCard.classList.add('closed');
+    return;
+  }
+  if (!today) {
+    statusText.innerHTML = '<span class="status-dot"></span>Сегодня выходной (воскресенье)';
+    statusCard.classList.add('closed');
+    return;
+  }
 
-    // Вывод графика
-    const dayNames = ['Вс','Пн','Вт','Ср','Чт','Пт','Сб'];
-    let schedHtml = '<b>График (только чётные числа):</b><br>';
-    for (let d = 1; d <= 6; d++) {
-      const w = schedule.workDays[d];
-      if (w) {
-        schedHtml += `${dayNames[d]}: ${w.open}–${w.close}`;
-        if (w.break) schedHtml += ` (перерыв ${w.break[0]}–${w.break[1]})`;
-        schedHtml += '<br>';
-      }
-    }
-    schedHtml += 'Вс: выходной<br>';
-    schedHtml += '<div class="note">⚠️ 1-е число — выходной · работаем по чётным числам</div>';
-    scheduleInfo.innerHTML = schedHtml;
+  const n = nowMin();
+  const open = toMin(today.open);
+  const close = toMin(today.close);
 
-    statusCard.className = 'status-card';
+  if (n < open) {
+    statusText.innerHTML = `<span class="status-dot"></span>Закрыто · откроемся в ${today.open}`;
+    statusCard.classList.add('closed');
+  } else if (n >= close) {
+    statusText.innerHTML = '<span class="status-dot"></span>Закрыто · до следующего рабочего дня';
+    statusCard.classList.add('closed');
+  } else if (today.break && n >= toMin(today.break[0]) && n < toMin(today.break[1])) {
+    statusText.innerHTML = `<span class="status-dot"></span>Перерыв · до ${today.break[1]}`;
+    statusCard.classList.add('break');
+  } else {
+    statusText.innerHTML = '<span class="status-dot"></span>Сейчас работаем';
+    statusCard.classList.add('open');
+  }
+}
 
-    // Проверка: 1-е число ИЛИ нечётное число
-    if (dateNum === 1) {
-      statusText.innerHTML = '<span class="status-dot"></span>1-е число — выходной';
-      statusCard.classList.add('closed');
-      return;
-    }
-    if (!isEvenDay) {
-      statusText.innerHTML = '<span class="status-dot"></span>Сегодня нечётное число — выходной';
-      statusCard.classList.add('closed');
-      return;
-    }
-    if (!today) {
-      statusText.innerHTML = '<span class="status-dot"></span>Сегодня выходной (воскресенье)';
-      statusCard.classList.add('closed');
-      return;
-    }
+updateStatus();
+setInterval(updateStatus, 30000);
 
-    const n = nowMin();
-    const open = toMin(today.open);
-    const close = toMin(today.close);
+/* ===== ФОРМА → TELEGRAM БОТ ===== */
+async function submitForm() {
+  const name = document.getElementById('name').value.trim();
+  const phone = document.getElementById('phone').value.trim();
+  const service = document.getElementById('service').value;
+  const date = document.getElementById('date').value;
+  const comment = document.getElementById('comment').value.trim();
 
-    if (n < open) {
-      statusText.innerHTML = `<span class="status-dot"></span>Закрыто · откроемся в ${today.open}`;
-      statusCard.classList.add('closed');
-    } else if (n >= close) {
-      statusText.innerHTML = '<span class="status-dot"></span>Закрыто · до следующего рабочего дня';
-      statusCard.classList.add('closed');
-    } else if (today.break && n >= toMin(today.break[0]) && n < toMin(today.break[1])) {
-      statusText.innerHTML = `<span class="status-dot"></span>Перерыв · до ${today.break[1]}`;
-      statusCard.classList.add('break');
+  // Проверка, что все поля заполнены
+  if (!name || !phone || !service || !date) {
+    alert('Пожалуйста, заполните все обязательные поля 😊');
+    return;
+  }
+
+  // Проверка на чётное число
+  const dayNum = parseInt(date.split('-')[2], 10);
+  if (dayNum === 1 || dayNum % 2 !== 0) {
+    alert('⚠️ Инна работает только по чётным числам месяца. Пожалуйста, выберите чётное число (2, 4, 6, 8...).');
+    return;
+  }
+
+  const btn = document.getElementById('submitBtn');
+  btn.disabled = true;
+  btn.textContent = 'Отправка...';
+
+  const text =
+    `🌸 Новая заявка с сайта\n\n` +
+    `👤 Имя: ${name}\n` +
+    `📞 Телефон: ${phone}\n` +
+    `💅 Услуга: ${service}\n` +
+    `📅 Дата: ${date}` +
+    (comment ? `\n💬 Комментарий: ${comment}` : '');
+
+  try {
+    const response = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ chat_id: CHAT_ID, text: text })
+    });
+    const result = await response.json();
+
+    if (result.ok) {
+      document.getElementById('formArea').style.display = 'none';
+      document.getElementById('success').style.display = 'block';
     } else {
-      statusText.innerHTML = '<span class="status-dot"></span>Сейчас работаем';
-      statusCard.classList.add('open');
-    }
-  }
-  updateStatus();
-  setInterval(updateStatus, 30000);
-
-  /* ===== ФОРМА → TELEGRAM БОТ ===== */
-  async function submitForm() {
-    const name = document.getElementById('name').value.trim();
-    const phone = document.getElementById('phone').value.trim();
-    const service = document.getElementById('service').value;
-    const date = document.getElementById('date').value;
-    const comment = document.getElementById('comment').value.trim();
-
-    if (!name || !phone || !service || !date) {
-      alert('Пожалуйста, заполните все обязательные поля 😊');
-      return;
-    }
-
-    // Проверка: не даёт записаться на нечётное число (кроме 1-го)
-    const dayNum = parseInt(date.split('-')[2], 10);
-    if (dayNum % 2 !== 0) {
-      alert('⚠️ Инна работает только по чётным числам месяца. Пожалуйста, выберите чётное число (2, 4, 6, 8...).');
-      return;
-    }
-    if (dayNum === 1) {
-      alert('⚠️ 1-е число — выходной. Пожалуйста, выберите другое число.');
-      return;
-    }
-
-    const btn = document.getElementById('submitBtn');
-    btn.disabled = true;
-    btn.textContent = 'Отправка...';
-
-    const text =
-      `🌸 Новая заявка с сайта\n\n` +
-      `👤 Имя: ${name}\n` +
-      `📞 Телефон: ${phone}\n` +
-      `💅 Услуга: ${service}\n` +
-      `📅 Дата: ${date}` +
-      (comment ? `\n💬 Комментарий: ${comment}` : '');
-
-    try {
-      const response = await fetch(`https://api.telegram.org/bot${9258777527:AAGb7YCzIOTrPTWM7PmTLZye9fVxDIgCfoY}/sendMessage`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ chat_id: CHAT_ID, text: text })
-      });
-      const result = await response.json();
-
-      if (result.ok) {
-        document.getElementById('formArea').style.display = 'none';
-        document.getElementById('success').style.display = 'block';
-      } else {
-        alert('Ошибка отправки. Пожалуйста, позвоните или напишите в Telegram напрямую.');
-        btn.disabled = false;
-        btn.textContent = 'Записаться 🎁';
-      }
-    } catch (err) {
-      alert('Ошибка сети. Пожалуйста, позвоните или напишите в Telegram напрямую.');
+      alert('Ошибка Telegram: ' + result.description);
       btn.disabled = false;
       btn.textContent = 'Записаться 🎁';
     }
+  } catch (err) {
+    alert('Ошибка сети. Проверьте интернет.');
+    btn.disabled = false;
+    btn.textContent = 'Записаться 🎁';
   }
+}
 
-  document.getElementById('date').min = new Date().toISOString().split('T')[0];
-</script>
-</body>
-</html>
+document.getElementById('date').min = new Date().toISOString().split('T')[0];
