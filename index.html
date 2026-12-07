@@ -30,6 +30,10 @@ button,a.btn{display:block;text-align:center;text-decoration:none;border:0;borde
 a.tg{background:#229ed9;color:#fff;margin-top:12px}
 .ok{display:none;text-align:center;background:var(--card);border:1px solid var(--gold);border-radius:16px;padding:20px;margin-top:14px;font-family:system-ui,sans-serif}
 .ok.show{display:block}
+summary{cursor:pointer;font-weight:700;font-size:16px;list-style:none}
+summary::-webkit-details-marker{display:none}
+details p{color:var(--muted);font-size:14px;margin:10px 0 0;line-height:1.45}
+details[open]{border-color:var(--gold)}
 footer{text-align:center;color:var(--muted);margin-top:36px;font-size:14px;font-family:system-ui,sans-serif}
 </style>
 </head>
@@ -42,14 +46,22 @@ footer{text-align:center;color:var(--muted);margin-top:36px;font-size:14px;font-
   <p class="sub">Здоровые и красивые ножки к Новому году. Запишитесь онлайн — мы вам обязательно ответим ✨</p>
 </header>
 
-<div class="promo">🎁 Новогодняя акция: уточняйте у мастера подарочные сертификаты и праздничные предложения</div>
 
 <h2>Чем мы занимаемся</h2>
+<p class="sub" style="margin:0 0 12px;text-align:left">Нажмите на услугу, чтобы узнать, как она проходит 👇</p>
 <div class="grid">
-  <div class="card"><b>👣 Медицинский педикюр</b><span>Аппаратная обработка стоп и ногтей</span></div>
-  <div class="card"><b>🩹 Вросший ноготь</b><span>Бережное решение проблемы</span></div>
-  <div class="card"><b>🧴 Мозоли и натоптыши</b><span>Безболезненное удаление</span></div>
-  <div class="card"><b>🌿 Проблемные ногти</b><span>Уход и консультация</span></div>
+  <details class="card"><summary>👣 Медицинский педикюр</summary>
+    <p><b>Как проходит:</b> мастер осматривает стопы, обрабатывает кожу и ногти, снимает огрубевшие участки, придаёт ногтям форму и наносит питательный крем.</p>
+    <p><b>Чем обрабатывается:</b> аппаратом с фрезами и стерильными инструментами, антисептиком и специальными средствами для стоп.</p></details>
+  <details class="card"><summary>🩹 Вросший ноготь</summary>
+    <p><b>Как проходит:</b> мастер аккуратно освобождает край ногтя и снимает воспаление и боль, затем показывает, как ухаживать за ногтем дальше.</p>
+    <p><b>Чем обрабатывается:</b> стерильными инструментами и антисептиком. При необходимости ноготь поправляют специальной пластиной или скобой.</p></details>
+  <details class="card"><summary>🧴 Мозоли и натоптыши</summary>
+    <p><b>Как проходит:</b> мастер размягчает кожу, безболезненно удаляет мозоль и сглаживает стопу, а потом наносит увлажняющий крем.</p>
+    <p><b>Чем обрабатывается:</b> аппаратом с фрезами, размягчающим средством и антисептиком.</p></details>
+  <details class="card"><summary>🌿 Проблемные ногти</summary>
+    <p><b>Как проходит:</b> мастер осматривает ногти, убирает утолщения и неровности и подбирает домашний уход.</p>
+    <p><b>Чем обрабатывается:</b> аппаратными фрезами, антисептиками и лечебными средствами для ногтей.</p></details>
 </div>
 
 <h2>Записаться на приём</h2>
@@ -63,11 +75,10 @@ footer{text-align:center;color:var(--muted);margin-top:36px;font-size:14px;font-
       <option>Мозоли и натоптыши</option>
       <option>Проблемные ногти</option>
       <option>Консультация</option>
-      <option>Подарочный сертификат</option>
     </select>
   </label>
   <div class="row">
-    <label>Дата<input id="date" type="date" required></label>
+    <label>Дата (приём по чётным числам)<select id="date" required></select></label>
     <label>Время<input id="time" type="time" required></label>
   </div>
   <label>Комментарий<textarea id="note" rows="2" placeholder="Необязательно"></textarea></label>
@@ -109,7 +120,18 @@ var MOM_TG = "Innapodolog";
 })();
 
 var d=document.getElementById("date");
-d.min=new Date().toISOString().slice(0,10);
+(function(){
+  var t=new Date();
+  for(var i=0;i<75;i++){
+    var x=new Date(t.getFullYear(),t.getMonth(),t.getDate()+i);
+    if(x.getDate()%2===0){
+      var o=document.createElement("option");
+      o.value=x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0");
+      o.textContent=x.toLocaleDateString("ru-RU",{weekday:"short",day:"numeric",month:"long"});
+      d.appendChild(o);
+    }
+  }
+})();
 
 document.getElementById("f").addEventListener("submit",async function(e){
   e.preventDefault();
